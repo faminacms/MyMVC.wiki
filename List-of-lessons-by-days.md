@@ -5,3 +5,5 @@ Day 2
 Day 3
 
 [Adding Application Component](Adding Application Component)
+
+[Adding View] (Adding View)
