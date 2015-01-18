@@ -1,16 +1,16 @@
 # Problems
 
-Our application is now using controller to handle request but then it has to take care of presenting result to users. In the run() method it is including layout file main.php.
+1. Our application is now using controller to handle request but then it has to take care of presenting result to users. In the run() method it is including layout file main.php.
 
-The layout is hard-coded as main.php. If there is another controller wants to use a different layout to present data, it's not possible.
+1. The layout is hard-coded as main.php. If there is another controller wants to use a different layout to present data, it's not possible.
 
 # Solutions
 
-In MVC, handling an user request is actually the responsibility of the controller. The controller should coordinate with view(s) to present final data to user. Controller's handleRequest() function should return the final result that will be sent to users. Application should not need to know anything about how to render data.
+1. In MVC, handling an user request is actually the responsibility of the controller. The controller should coordinate with view(s) to present final data to user. Controller's handleRequest() function should return the final result that will be sent to users. Application should not need to know anything about how to render data.
 
-We need a separated component takes care of rendering data. As in MVC we call it 'View'. Controller will give its data to View to render. How the view renders data is not a business the controller need to know. By doing so, we can have diversified presentations of a data. We can render the final data in many ways by creating many views.
+1. We need a separated component takes care of rendering data. As in MVC we call it 'View'. Controller will give its data to View to render. How the view renders data is not a business the controller need to know. By doing so, we can have diversified presentations of a data. We can render the final data in many ways by creating many views.
 
-Our views can be considered as a system of nested views. There are views to display result of user's request. There are views serve only as the layout of the final HTML page.
+1. Our views can be considered as a system of nested views. There are views to display result of user's request. There are views serve only as the layout of the final HTML page.
 
 # Implementation
 
