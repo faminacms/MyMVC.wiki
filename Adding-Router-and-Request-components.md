@@ -74,7 +74,7 @@ As in HttpRequest class you can see we define a property called **routeParamName
 
 Back to this code `echo $controller->runAction($action, $request);` in function `run()` of Application component. To support this code, we add `runAction` method into our base class Controller.
 
-`
+```
     public function runAction($action, $params) {
         $ref = new ReflectionClass($this);
         if ($ref->hasMethod($action)) {
@@ -86,7 +86,7 @@ Back to this code `echo $controller->runAction($action, $request);` in function 
 
         throw new Exception(get_class($this)." needs to define public function {$action}() to handle this request.");
     }
-`
+```
 
 In this function you can see a new OOP technique that using Reflection to get information of a class. You can also see the use of `call_user_func()` PHP function.
 
@@ -97,3 +97,11 @@ The `call_user_func()` allow us to call a callback. If you don't know what a cal
 The limitation of this function is parameters are **NOT** passed as reference. Means if you have a large data in $params, that data is duplicated in memory before passing into the function.
 
 The other limitation of not passing parameters as reference is you cannot modify the parameters and use them as a mean to return data.
+
+Due to these deficiency, our next commit has change the code to:
+
+```
+return $this->$action($params);
+```
+
+This doesn't look nice, if not weird, but it is more efficient.
