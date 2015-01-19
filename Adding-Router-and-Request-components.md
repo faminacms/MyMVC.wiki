@@ -32,7 +32,7 @@ Note that today's implementation is not very straightforward. We will assume tha
 
 First we change our run() method as planed in the solutions section.
 
-## Loading default components
+### Loading default components
 
 If you remember in IndexControler we access to the **db** component like this `Application::instance()->db`, within the Application class we are accessing to request and router components in the same way `$this->request` and `$this->router`.
 
@@ -43,6 +43,10 @@ For our convenience we create a default configuration for the application. This 
 * The file mymvc/config/default.php show the default configuration. Note that here we assume that the Request and Router components are created as in the **class** path in our config.
 
 * We changed __construct() function of Application class to load default configuration
+
+### Run a controller's action
+
+As planed, we want a controller to be able to handle more than one request. We assume that the route information now has controller info **and the action also**. These 2 piece of information are returned from the Router component. In order to run the action, our code is modified to `echo $controller->runAction($action, $request);`. See detailed explanation of this code later.
 
 ## Create Router component
 
@@ -65,3 +69,31 @@ In this Request class you can see a very useful utility function `param($name, $
 We don't create a class for console application requests for now. We only create a HttpRequest for, technically speaking, HTTP based requests, as the web environment we usually mention is run on top of HTTP protocol.
 
 As in HttpRequest class you can see we define a property called **routeParamName** and default value is **r**. With this property, we get rid of the hard-coded param **r** in our framework. We also have ability to change it just in case there is any conflict during development or for some security reason we don't want users to guess that parameter.
+
+## Run a controller action
+
+Back to this code `echo $controller->runAction($action, $request);` in function `run()` of Application component. To support this code, we add `runAction` method into our base class Controller.
+
+`
+    public function runAction($action, $params) {
+        $ref = new ReflectionClass($this);
+        if ($ref->hasMethod($action)) {
+            $method = $ref->getMethod($action);
+            if ($method->isPublic()) {
+                return call_user_func(array($this, $action), $params);
+            }
+        }
+
+        throw new Exception(get_class($this)." needs to define public function {$action}() to handle this request.");
+    }
+`
+
+In this function you can see a new OOP technique that using Reflection to get information of a class. You can also see the use of `call_user_func()` PHP function.
+
+#### Deficiency notice
+
+The `call_user_func()` allow us to call a callback. If you don't know what a callback is, it's just a function. Because PHP doesn't have a type "function", it defines a callback using an array with two items, the object and the function name.
+
+The limitation of this function is parameters are **NOT** passed as reference. Means if you have a large data in $params, that data is duplicated in memory before passing into the function.
+
+The other limitation of not passing parameters as reference is you cannot modify the parameters and use them as a mean to return data.
