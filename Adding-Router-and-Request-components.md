@@ -43,3 +43,25 @@ For our convenience we create a default configuration for the application. This 
 * The file mymvc/config/default.php show the default configuration. Note that here we assume that the Request and Router components are created as in the **class** path in our config.
 
 * We changed __construct() function of Application class to load default configuration
+
+## Create Router component
+
+For any component that we predict that future development may extend it, change it we will not put them in **core** folder. Here we put Router component in **components** folder.
+
+The `parseRequest($request)` function works as planed. It take a $request parameter to obtain route. If you wonder why it not just taking a $route param, it's because we don't know in future beside the route info do we need the Router to use any other data of a $request for its parsing.
+
+Notice the `routeMap` protected property of Router class. It's not used at this moment but for the future we want to use it to support friendly-url. A very important feature that every website needs, at least for being more friendly with users but at most for SEO and marketing purpose.
+
+Notice also the `controllerMap` protected property. It's not used for now but in future we may want to map one controller to another controller. A sample of this very useful feature is we want to direct users to a 'Page is under construction' page for a feature while it's being developed. We will map a real controller to a controller that serves the Under Construction page.
+
+You can notice that in Router code we do some work to capitalize the first character of controller class and to deal with controllers located in a sub-directory.
+
+## Create Request components
+
+As described in the Solutions section, we have to deal with 2 types of requests you know so far, the web based requests and console requests. Both types of requests has a route and a set of parameters. Therefore we create a base class called **Request**.
+
+In this Request class you can see a very useful utility function `param($name, $default)`. Using this function to get parameter is safer than directly accessing to $_GET[$name] or $_POST[$name].
+
+We don't create a class for console application requests for now. We only create a HttpRequest for, technically speaking, HTTP based requests, as the web environment we usually mention is run on top of HTTP protocol.
+
+As in HttpRequest class you can see we define a property called **routeParamName** and default value is **r**. With this property, we get rid of the hard-coded param **r** in our framework. We also have ability to change it just in case there is any conflict during development or for some security reason we don't want users to guess that parameter.
