@@ -17,3 +17,11 @@ Day 4
 Day 5
 
 [Testing our framework with new page] (Testing our framework with new page)
+
+Day 6
+
+[Adding another application - The Admin] (Adding another application)
+
+[Using PHP's namespace feature] (Using PHP's namespace feature)
+
+[Adding Theme component] (Adding Theme component)
